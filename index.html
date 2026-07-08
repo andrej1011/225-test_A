@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>225 | Workout Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>225</h1>
+    </header>
+
+    <main id="app-content">
+        <section id="tab-workouts" class="view active">
+            <div id="workouts-container"></div>
+        </section>
+
+        <section id="tab-orms" class="view">
+            <h2>1RM Tracking</h2>
+            <div id="orms-container"></div>
+        </section>
+
+        <section id="tab-calc" class="view">
+            <h2>Plate Calculator</h2>
+            <div class="calc-card">
+                <p>Calculate total weight (Plates x 2 + Bar)</p>
+                <div class="input-group">
+                    <label>Weight on ONE side of the bar:</label>
+                    <input type="number" id="calc-plate-weight" placeholder="e.g., 45">
+                </div>
+                <button id="btn-calculate" class="btn">Calculate</button>
+                <div id="calc-result" class="result-display"></div>
+            </div>
+        </section>
+
+        <section id="tab-settings" class="view">
+            <h2>Settings & Data</h2>
+            <div class="settings-card">
+                <label>Unit System</label>
+                <select id="set-unit">
+                    <option value="lbs">lbs</option>
+                    <option value="kg">kg</option>
+                </select>
+                
+                <label>Default Bar Weight</label>
+                <input type="number" id="set-bar-weight" placeholder="e.g., 45">
+
+                <label>1RM Calculation Model</label>
+                <select id="set-orm-model">
+                    <option value="epley">Epley</option>
+                    <option value="brzycki">Brzycki</option>
+                </select>
+
+                <div class="data-actions">
+                    <button id="btn-export" class="btn">Export Backup (JSON)</button>
+                    <input type="file" id="file-import" accept=".json" style="display:none;">
+                    <button id="btn-import" class="btn btn-outline">Import Backup (JSON)</button>
+                </div>
+            </div>
+
+            <div class="edu-card">
+                <h3>Progressive Overload</h3>
+                <p>To grow muscle and gain strength, you must consistently force your body to adapt to a tension it hasn't experienced before. Add weight, add reps, or improve form over time.</p>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="tab-workouts">Workouts</button>
+        <button class="nav-btn" data-target="tab-orms">1RMs</button>
+        <button class="nav-btn" data-target="tab-calc">Plate Calc</button>
+        <button class="nav-btn" data-target="tab-settings">Settings</button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
